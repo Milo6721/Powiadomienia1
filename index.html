@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Powiadomienia</title>
+<style>
+body{
+  background:#111;
+  color:white;
+  font-family:sans-serif;
+  text-align:center;
+  padding-top:100px;
+}
+button{
+  padding:12px 25px;
+  font-size:16px;
+  margin:15px;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>Pobierz dokument po włączeniu powiadomień</h1>
+
+<button onclick="requestPermission()">Włącz powiadomienia</button>
+<button onclick="sendNotification()">Pobierz</button>
+
+<script>
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+
+function requestPermission(){
+  Notification.requestPermission();
+}
+
+function sendNotification(){
+  if(Notification.permission === "granted"){
+    navigator.serviceWorker.ready.then(registration=>{
+      registration.showNotification("Google Chrome", {
+        body: "zgadzasz się na pobranie dokumentu?",
+        actions: [
+          {action: "tak", title: "tak"},
+          {action: "nie", title: "nie"}
+        ]
+      });
+    });
+  }
+}
+
+</script>
+
+</body>
+</html>
